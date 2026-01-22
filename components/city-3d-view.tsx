@@ -291,7 +291,7 @@ function CityBuildings({
         }
 
         const isCylinder =
-          settings.buildingStyle === "cylindrical" || (settings.buildingStyle === "varied" && random % 2 > 1)
+          settings.buildingStyle === "cylindrical" || (settings.buildingStyle === "varied" && Math.abs(random % 1) > 0.5)
 
         buildingData.push({
           id: id++,
@@ -688,7 +688,7 @@ export function City3DView({ city }: City3DViewProps) {
       showStars: true,
     })
     setSelectedBuildingId(null)
-  }, [city.id])
+  }, [city.name, city.description])
 
   const randomizeSettings = () => {
     const colorSchemes: CitySettings["colorScheme"][] = ["monochrome", "warm", "cool", "neon", "pastel"]

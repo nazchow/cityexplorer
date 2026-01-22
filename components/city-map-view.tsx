@@ -20,7 +20,7 @@ export function CityMapView({ city }: CityMapViewProps) {
     iframe.style.border = "0"
     iframe.loading = "lazy"
     iframe.referrerPolicy = "no-referrer-when-downgrade"
-    iframe.src = `https://www.google.com/maps/embed/v1/view?key=&center=${city.lat},${city.lng}&zoom=13&maptype=satellite`
+    iframe.src = `https://www.google.com/maps/embed/v1/view?center=${city.lat},${city.lng}&zoom=13&maptype=satellite`
 
     mapContainerRef.current.innerHTML = ""
     mapContainerRef.current.appendChild(iframe)

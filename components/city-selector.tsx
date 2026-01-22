@@ -9,7 +9,7 @@ import { useState } from "react"
 
 interface CitySelectorProps {
   selectedCity: City | null
-  onCitySelect: (city: City) => void
+  onCitySelect: (city: City | null) => void
 }
 
 export function CitySelector({ selectedCity, onCitySelect }: CitySelectorProps) {
@@ -37,9 +37,10 @@ export function CitySelector({ selectedCity, onCitySelect }: CitySelectorProps) 
   }
 
   const handleDeleteCity = (cityName: string) => {
-    setCustomCities(customCities.filter((city) => city.name !== cityName))
+    const filteredCities = customCities.filter((city) => city.name !== cityName)
+    setCustomCities(filteredCities)
     if (selectedCity?.name === cityName) {
-      onCitySelect(customCities[0] || null)
+      onCitySelect(filteredCities[0] || null)
     }
   }
 
